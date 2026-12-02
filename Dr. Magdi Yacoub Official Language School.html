@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>مدرسة دكتور مجدي يعقوب الرسمية للغات</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background-color: #f4f6f9;
+      color: #1f2937;
+      line-height: 1.75;
+    }
+
+    .ticker-wrap {
+      width: 100%;
+      overflow: hidden;
+      background-color: #092744;
+      color: #ffd166;
+      padding: 10px 0;
+      font-weight: bold;
+      font-size: 16px;
+      border-bottom: 2px solid #ffd166;
+    }
+
+    .ticker {
+      display: inline-block;
+      white-space: nowrap;
+      padding-right: 100%;
+      animation: ticker-move 16s linear infinite;
+      will-change: transform;
+    }
+
+    @keyframes ticker-move {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f3d68, #164e82);
+      color: #ffffff;
+      padding: 35px 20px;
+      text-align: center;
+      border-bottom: 4px solid #ffd166;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 5vw, 32px);
+    }
+
+    header p {
+      margin: 0;
+      font-size: clamp(14px, 3.5vw, 16px);
+      opacity: 0.94;
+    }
+
+    nav {
+      background-color: #164e82;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      margin: 0 6px;
+      font-weight: bold;
+      font-size: 15px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      transition: background-color 0.2s ease;
+    }
+
+    nav a:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .section h2 {
+      margin-top: 0;
+      color: #0f3d68;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 10px;
+      font-size: clamp(18px, 4.5vw, 22px);
+    }
+
+    .school-details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .school-detail-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-right: 4px solid #0f3d68;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+
+    .evaluations-trigger-btn {
+      margin-top: 14px;
+      background-color: #0f3d68;
+      color: #ffd166;
+      border: 2px solid #0f3d68;
+      padding: 11px 22px;
+      font-size: 15px;
+      font-weight: bold;
+      font-family: inherit;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .evaluations-trigger-btn:hover {
+      background-color: #164e82;
+    }
+
+    .eval-item {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .grade-entry-box {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      margin: 14px 0;
+    }
+
+    .ai-gender-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: bold;
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #7dd3fc;
+    }
+
+    .ai-gender-badge.ai-warn {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+
+    .stage-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .stage-btn {
+      flex: 1 1 160px;
+      padding: 14px 18px;
+      font-size: 16px;
+      font-weight: bold;
+      font-family: inherit;
+      color: #0f3d68;
+      background-color: #e8f0fe;
+      border: 2px solid #0f3d68;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .stage-btn:hover,
+    .stage-btn.active {
+      background-color: #0f3d68;
+      color: #ffffff;
+    }
+
+    .stage-content {
+      display: none;
+      margin-top: 18px;
+      background: linear-gradient(135deg, #f8fbff, #f1f5f9);
+      border: 1px solid #cbd5e1;
+      border-right: 5px solid #0f3d68;
+      border-radius: 10px;
+      padding: 22px;
+    }
+
+    .stage-content.active {
+      display: block;
+    }
+
+    .stage-content h3 {
+      margin-top: 0;
+      color: #0f3d68;
+      font-size: 19px;
+    }
+
+    .honor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .honor-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    }
+
+    .honor-card img {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #0f3d68;
+      margin: 0 auto 8px;
+      display: block;
+    }
+
+    .honor-event-note {
+      margin-top: 6px;
+      font-size: 13px;
+      color: #334155;
+    }
+
+    .cta-box {
+      text-align: center;
+      background: linear-gradient(135deg, #0f3d68, #164e82);
+      color: #ffffff;
+      padding: 28px 20px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .cta-box h2 {
+      color: #ffffff;
+      border: none;
+      margin-bottom: 8px;
+      padding-bottom: 0;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .open-register-btn {
+      background-color: #ffd166;
+      color: #092744;
+      border: none;
+      padding: 13px 28px;
+      font-size: 17px;
+      font-weight: bold;
+      font-family: inherit;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .open-login-btn {
+      background-color: #ffffff;
+      color: #0f3d68;
+      border: none;
+      padding: 13px 28px;
+      font-size: 17px;
+      font-weight: bold;
+      font-family: inherit;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .lock-toggle-btn {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 2px solid #fca5a5;
+      padding: 12px 22px;
+      font-size: 15px;
+      font-weight: bold;
+      font-family: inherit;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .role-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .role-btn {
+      flex: 1 1 150px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: bold;
+      font-family: inherit;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .role-btn.selected {
+      background: #0f3d68;
+      color: #ffffff;
+      border-color: #0f3d68;
+    }
+
+    .role-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #0f3d68;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: inherit;
+      background-color: #ffffff;
+    }
+
+    .name-limit-note {
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #b91c1c;
+    }
+
+    .pass-suggest-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: #334155;
+    }
+
+    .pass-code {
+      font-family: monospace;
+      font-size: 15px;
+      font-weight: bold;
+      color: #0f3d68;
+      background: #e8f0fe;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .photo-upload-box {
+      border: 2px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      background: #f8fafc;
+    }
+
+    .photo-preview {
+      width: 95px;
+      height: 95px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #0f3d68;
+      margin: 10px auto;
+      display: block;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background-color: #16a34a;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: bold;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .profile-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      background: #f0f7ff;
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid #bfdbfe;
+      margin-bottom: 14px;
+    }
+
+    .profile-avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #0f3d68;
+      background: #e2e8f0;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #0f3d68;
+      color: #ffffff;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 13px;
+      margin-left: 6px;
+      margin-bottom: 4px;
+    }
+
+    .group-box {
+      margin-top: 10px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .group-scope-note {
+      background: #eef6ff;
+      border: 1px solid #bae6fd;
+      color: #0c4a6e;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .group-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .group-tab-btn {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 2px solid #0f3d68;
+      background: #ffffff;
+      color: #0f3d68;
+      font-weight: bold;
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .group-tab-btn:hover,
+    .group-tab-btn.active {
+      background: #0f3d68;
+      color: #ffffff;
+    }
+
+    .chat-messages {
+      max-height: 250px;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .chat-msg {
+      background: #e8f0fe;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-input-row input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+    }
+
+    .chat-input-row button {
+      padding: 10px 18px;
+      background: #0f3d68;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .alert-box {
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .alert-warn {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+    }
+
+    .alert-ban {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #ef4444;
+    }
+
+    .alert-ok {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #22c55e;
+    }
+
+    .secondary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-small {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #0f3d68;
+      background: #ffffff;
+      color: #0f3d68;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .logout-btn {
+      border-color: #dc2626;
+      color: #dc2626;
+    }
+
+    footer {
+      background-color: #0f3d68;
+      color: #ffffff;
+      text-align: center;
+      padding: 18px;
+      margin-top: 40px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ticker-wrap">
+    <div class="ticker">
+      نرحب بكم في الموقع الرسمي لمدرسة مجدي يعقوب
+    </div>
+  </div>
+
+  <header>
+    <h1>مدرسة دكتور مجدي يعقوب الرسمية للغات</h1>
+    <p>الموقع الرسمي لمدرسة دكتور مجدي يعقوب الرسمية للغات</p>
+  </header>
+
+  <nav>
+    <a href="#about">عن المدرسة</a>
+    <a href="#stages">مراحل المدرسة</a>
+    <a href="#groups-section">الجروبات</a>
+    <a href="#honor-board">لوحة الشرف</a>
+    <a href="#evaluations-section" onclick="openEvaluationsPanel(event)">التقييمات</a>
+    <a href="#account-area" id="nav-auth-link" onclick="handleNavAuthClick(event)">تسجيل الدخول / تسجيل</a>
+  </nav>
+
+  <div class="container">
+    <section id="about" class="section">
+      <h2>عن المدرسة</h2>
+      <p>
+        تُعد <strong>مدرسة دكتور مجدي يعقوب الرسمية للغات</strong> صرحاً تعليمياً يهدف إلى تقديم تعليم منظم ومتميز يدعم الطلاب في مختلف مراحلهم الدراسية.
+      </p>
+      <div class="school-details-grid">
+        <div class="school-detail-card">
+          <strong>اسم المدرسة الكامل:</strong><br>
+          مدرسة دكتور مجدي يعقوب الرسمية للغات
+        </div>
+        <div class="school-detail-card">
+          <strong>العنوان:</strong><br>
+          New Cairo 1, Cairo Governorate 4734352
+        </div>
+        <div class="school-detail-card">
+          <strong>بنروح المدرسة إمتى:</strong><br>
+          من الأحد إلى الخميس — الحضور الصباحي والطابور الساعة 7:30 صباحاً.
+        </div>
+        <div class="school-detail-card">
+          <strong>بنخرج إمتى:</strong><br>
+          من الأحد إلى الخميس — الانصراف من الساعة 1:30 ظهراً حتى 2:30 ظهراً حسب المرحلة.
+        </div>
+      </div>
+      <p style="margin-top: 12px; margin-bottom: 0;">
+        <strong>تفاصيل المدرسة:</strong> مدرسة رسمية لغات تهتم بالتأسيس الأكاديمي والأنشطة المدرسية والانضباط اليومي من الـ KG وحتى المرحلة الثانوية.
+      </p>
+      <button type="button" id="open-evaluations-btn" class="evaluations-trigger-btn" onclick="openEvaluationsPanel(event)">
+        التقييمات
+      </button>
+    </section>
+
+    <section id="evaluations-section" class="section hidden">
+      <h2>التقييمات ودرجات الشهر</h2>
+      <p id="evaluations-account-context" style="font-weight: bold; color: #0f3d68;"></p>
+      <div id="evaluations-grade-selector-wrap" class="form-group">
+        <label>اختر التقييم المطلوب حسب الصف:</label>
+        <select id="evaluations-grade-select" onchange="renderEvaluationsList()">
+          <option value="سادسة ابتدائي">تقييمات الصف السادس الابتدائي</option>
+          <option value="رابعة ابتدائي">تقييمات الصف الرابع الابتدائي</option>
+          <option value="خامسة ابتدائي">تقييمات الصف الخامس الابتدائي</option>
+          <option value="عام">تقييمات عامة للمدرسة</option>
+        </select>
+      </div>
+
+      <div id="teacher-grade-entry-box" class="grade-entry-box">
+        <h3 style="margin-top: 0; color: #0f3d68; font-size: 16px;">إدخال درجات الشهر والتقييم الأسبوعي (من 10):</h3>
+        <div class="form-group">
+          <label>اسم التلميذ:</label>
+          <input type="text" id="eval-student-name" placeholder="اكتب اسم التلميذ...">
+        </div>
+        <div class="form-group">
+          <label>المادة / نوع التقييم:</label>
+          <input type="text" id="eval-subject-input" placeholder="مثال: درجات الشهر - ماث / تقييم أسبوعي عربي">
+        </div>
+        <div class="form-group">
+          <label>الدرجة من 10 (مثال: 0 من 10 أو 1 من 10 أو 10 من 10):</label>
+          <input type="number" id="eval-score-input" min="0" max="10" step="0.5" placeholder="اكتب رقم من 0 إلى 10...">
+        </div>
+        <button type="button" class="btn-small" onclick="addStudentGradeOutOfTen()">حفظ الدرجة من 10</button>
+      </div>
+
+      <div id="evaluations-list"></div>
+    </section>
+
+    <section id="stages" class="section">
+      <h2>مراحل المدرسة</h2>
+      <div class="stage-buttons">
+        <button type="button" class="stage-btn active" onclick="showStage('kg', this)">مرحلة الـ KG</button>
+        <button type="button" class="stage-btn" onclick="showStage('primary', this)">المرحلة الابتدائية</button>
+        <button type="button" class="stage-btn" onclick="showStage('prep', this)">المرحلة الإعدادية</button>
+        <button type="button" class="stage-btn" onclick="showStage('secondary', this)">المرحلة الثانوية</button>
+      </div>
+
+      <div id="kg" class="stage-content active">
+        <h3>مرحلة الـ KG</h3>
+        <p>بداية التعلم واللعب واللغات في KG 1 و KG 2 بأسلوب مشوق يحبب الأطفال في المدرسة.</p>
+      </div>
+      <div id="primary" class="stage-content">
+        <h3>المرحلة الابتدائية</h3>
+        <p>مواد الماث والعربي والإنجليزي أساسية، ومن الصف الرابع حتى الصف السادس تنضاف الدراسات والآي سي تي والساينس.</p>
+      </div>
+      <div id="prep" class="stage-content">
+        <h3>المرحلة الإعدادية</h3>
+        <p>مرحلة الفهم العميق وتطوير الشخصية والاستعداد للمرحلة الثانوية.</p>
+      </div>
+      <div id="secondary" class="stage-content">
+        <h3>المرحلة الثانوية</h3>
+        <p>مرحلة التخصص والطموح وبناء المسار الجامعي.</p>
+      </div>
+    </section>
+
+    <section id="groups-section" class="section">
+      <h2>الجروبات</h2>
+
+      <div id="active-user-banner" class="profile-header hidden">
+        <img id="user-avatar" class="profile-avatar" src="" alt="الصورة الشخصية">
+        <div>
+          <h3 id="display-name" style="margin:0 0 6px; color:#0f3d68;"></h3>
+          <div id="display-badges"></div>
+          <p id="display-extra" style="margin: 8px 0 0; color: #475569;"></p>
+          <div class="secondary-actions">
+            <button type="button" id="change-student-photo-btn" class="btn-small hidden" onclick="changePhotoFromProfile()">تغيير الصورة من الجاليري</button>
+            <input type="file" id="update-photo-input" accept="image/*" class="hidden" onchange="updateUserPhoto(event)">
+            <button type="button" id="principal-send-teachers-btn" class="btn-small hidden" onclick="sendEmailToTeachersByPrincipalOrSystem('principal')">إرسال إيميل للمدرسين من المديرة</button>
+            <button type="button" class="btn-small logout-btn" onclick="logoutUser()">تسجيل الخروج</button>
+          </div>
+          <div id="principal-email-feedback" style="margin-top: 8px; font-size: 13px; font-weight: bold; color: #0f3d68;"></div>
+        </div>
+      </div>
+
+      <div class="group-box">
+        <div id="group-scope-summary" class="group-scope-note"></div>
+        <div id="group-tabs-container" class="group-tabs"></div>
+
+        <h4 id="group-title" style="margin: 8px 0 6px; color: #164e82;"></h4>
+        <p id="group-desc" style="font-size: 14px; color: #475569; margin-top: 0;"></p>
+        <div id="group-admin-bar" class="secondary-actions hidden" style="margin-bottom: 10px;">
+          <button type="button" class="btn-small" onclick="sendEmailToTeachersByPrincipalOrSystem('system')">إرسال تذكير إيميل للمدرسين تلقائياً من البرنامج</button>
+          <button type="button" class="btn-small logout-btn" onclick="clearTeachersPrincipalGroupMessages()">مسح دردشة الجروب (الأدمن)</button>
+        </div>
+
+        <div id="group-alert-area"></div>
+        <div id="group-chat-messages" class="chat-messages"></div>
+
+        <div id="chat-input-container" class="chat-input-row">
+          <input type="text" id="group-msg-input" placeholder="اكتب رسالة في الجروب...">
+          <button type="button" onclick="sendGroupMessage()">إرسال</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="honor-board" class="section">
+      <h2>لوحة الشرف — أحداث الطابور</h2>
+      <p>ما يحدث في الطابور الصباحي من تكريم وتميز في مدرسة دكتور مجدي يعقوب الرسمية للغات:</p>
+
+      <div id="honor-cards-grid" class="honor-grid"></div>
+
+      <div id="manager-honor-controls" class="form-group hidden" style="margin-top: 16px;">
+        <label>إضافة حدث للطابور في لوحة الشرف (المدير/ة فقط):</label>
+        <input type="text" id="honor-person-name" placeholder="اسم الطالب أو عنوان الحدث في الطابور...">
+        <input type="text" id="honor-queue-event" placeholder="تفاصيل اللي حصل في الطابور..." style="margin-top: 8px;">
+        <div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px;">
+          <input type="file" id="honor-person-photo" accept="image/*" style="width: auto;">
+          <button type="button" class="btn-small" onclick="addHonorCard()">إضافة للوحة الشرف</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="account-area" class="cta-box">
+      <h2>بوابة الدخول والتسجيل</h2>
+      <p id="auth-gate-status">سجّل حسابك بالاسم الثلاثي وكلمة السر (واحفظها في جوجل عند ظهور نافذة الحفظ)</p>
+      <div class="cta-actions">
+        <button type="button" id="main-login-btn" class="open-login-btn" onclick="openLoginForm()">تسجيل الدخول</button>
+        <button type="button" id="main-register-btn" class="open-register-btn" onclick="openRegisterForm()">تسجيل</button>
+        <button type="button" id="lock-auth-btn" class="lock-toggle-btn" onclick="toggleAuthGateLock()">قفل الدخول والخروج</button>
+      </div>
+    </div>
+
+    <section id="login-section" class="section hidden">
+      <h2>تسجيل الدخول</h2>
+      <div id="login-feedback"></div>
+      <form id="login-form" onsubmit="loginUser(event)">
+        <div class="form-group">
+          <label>الاسم الثلاثي:</label>
+          <input type="text" id="login-fullname" name="username" autocomplete="username" placeholder="اكتب الاسم الثلاثي..." oninput="handleNameFieldInput(this, 'login-name-msg')" required>
+          <div id="login-name-msg" class="name-limit-note hidden"></div>
+        </div>
+        <div class="form-group">
+          <label>كلمة السر:</label>
+          <input type="password" id="login-password" name="password" autocomplete="current-password" placeholder="اكتب كلمة السر..." required>
+        </div>
+        <button type="submit" class="submit-btn">تسجيل الدخول</button>
+      </form>
+      <div class="secondary-actions">
+        <button type="button" class="btn-small" onclick="recoverPasswordByName()">نسيت كلمة السر؟ استرجاع الباسورد</button>
+        <button type="button" class="btn-small" onclick="openRegisterForm()">تسجيل حساب جديد</button>
+      </div>
+    </section>
+
+    <section id="register-section" class="section hidden">
+      <h2>تسجيل حساب جديد</h2>
+
+      <div class="form-group">
+        <label>اختر الصفة:</label>
+        <div class="role-selector">
+          <button type="button" id="btn-student" class="role-btn selected" onclick="selectRole('student')">تلميذ</button>
+          <button type="button" id="btn-teacher" class="role-btn" onclick="selectRole('teacher')">معلم</button>
+          <button type="button" id="btn-manager" class="role-btn" onclick="selectRole('manager')">المدير/ة</button>
+        </div>
+      </div>
+
+      <form id="register-form" onsubmit="createAccount(event)">
+        <div class="form-group">
+          <label>الاسم الثلاثي (نموذج الذكاء الاصطناعي يتدرب على الاسم الثلاثي فقط ويحدد ولد أم بنت):</label>
+          <input type="text" id="full-name" name="username" autocomplete="username" placeholder="مثال: أحمد محمد علي (3 أسماء فقط)..." oninput="handleNameFieldInput(this, 'reg-name-msg'); updateGenderAiPreview();" required>
+          <div id="reg-name-msg" class="name-limit-note hidden"></div>
+          <div id="ai-gender-result" class="ai-gender-badge">الذكاء الاصطناعي للاسم: اكتب الاسم الثلاثي للتدريب والتحديد</div>
+        </div>
+
+        <div class="form-group">
+          <label>كود المدرسة الموحّد (دليل الانتماء للمدرسة لكل الصفوف):</label>
+          <input type="text" id="school-proof-code" placeholder="اكتب كود المدرسة الموحّد: MGA-MCC">
+          <div style="margin-top: 6px; font-size: 13px; color: #475569;">
+            الكود الموحّد للمدرسة: <strong>MGA-MCC</strong> — أي حساب يسجل من بره بدون الكود الموحّد يظهر كـ (غير مؤكد — خارج دليل المدرسة).
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>كلمة السر:</label>
+          <input type="text" id="reg-password" name="new-password" autocomplete="new-password" required>
+          <div class="pass-suggest-row">
+            <div>
+              <span>كلمة سر مقترحة جديدة:</span>
+              <span id="suggested-password-text" class="pass-code"></span>
+            </div>
+            <div>
+              <button type="button" class="btn-small" onclick="useSuggestedPassword()">استخدام المقترحة</button>
+              <button type="button" class="btn-small" onclick="generateNewSuggestedPassword()">تغيير المقترحة</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="student-fields">
+          <div class="form-group">
+            <label>السن:</label>
+            <input type="number" id="student-age" min="6" max="20">
+          </div>
+
+          <div class="form-group">
+            <label>المرحلة الدراسية:</label>
+            <select id="student-stage" onchange="updateStudentGradesAndClasses()">
+              <option value="المرحلة الابتدائية">ابتدائي</option>
+              <option value="KG">KG</option>
+              <option value="المرحلة الإعدادية">إعدادي</option>
+              <option value="المرحلة الثانوية">ثانوي</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>الصف:</label>
+            <select id="student-grade" onchange="updateClassOptions()"></select>
+          </div>
+
+          <div id="student-class-group" class="form-group">
+            <label>الفصل:</label>
+            <select id="student-class"></select>
+          </div>
+
+          <div class="form-group">
+            <label>اختر صورتك الشخصية من الجاليري (للتلميذ فقط):</label>
+            <div class="photo-upload-box">
+              <img id="preview-img" class="photo-preview" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><rect width='100' height='100' fill='%23cbd5e1'/><text x='50%' y='54%' font-size='14' text-anchor='middle' fill='%23334155'>صورتك</text></svg>" alt="معاينة الصورة">
+              <input type="file" id="profile-photo" accept="image/*" onchange="previewPhoto(event)">
+            </div>
+          </div>
+        </div>
+
+        <div id="teacher-fields" class="hidden">
+          <div class="form-group">
+            <label>البريد الإلكتروني للمعلم (لاستقبال رسالة التذكير بدرجات التقييم):</label>
+            <input type="email" id="teacher-email" placeholder="اكتب البريد الإلكتروني للمعلم...">
+          </div>
+          <div class="form-group">
+            <label>المادة:</label>
+            <input type="text" id="teacher-subject">
+          </div>
+          <div class="form-group">
+            <label>تفاصيل عن المعلم:</label>
+            <textarea id="teacher-details" rows="2"></textarea>
+          </div>
+          <div class="secondary-actions">
+            <button type="button" class="btn-small" onclick="sendTeacherEvaluationReminder()">إرسال رسالة تذكير لدرجات التقييم لإيميل المعلم</button>
+          </div>
+          <div id="teacher-email-status" style="margin-top: 8px; font-size: 13px; font-weight: bold; color: #0f3d68;"></div>
+        </div>
+
+        <div id="manager-fields" class="hidden">
+          <div class="form-group">
+            <label>اسم المديرة / المدير:</label>
+            <input type="text" id="manager-display-name" value="فايزة" oninput="syncManagerNameToFullName(this.value)">
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">تسجيل</button>
+      </form>
+    </section>
+  </div>
+
+  <footer>
+    جميع الحقوق محفوظة &copy; مدرسة دكتور مجدي يعقوب الرسمية للغات — New Cairo 1, Cairo Governorate 4734352
+  </footer>
+
+  <script>
+    const SCHOOL_NAME = 'مدرسة دكتور مجدي يعقوب الرسمية للغات';
+    const SCHOOL_ADDRESS = 'New Cairo 1, Cairo Governorate 4734352';
+    const PRINCIPAL_FIRST_NAME = 'فايزة';
+    const UNIFIED_SCHOOL_CODE = 'MGA-MCC';
+    const OFFICIAL_SCHOOL_PROOF_CODES = new Set(['MGA-MCC', 'MGY-2026']);
+
+    let selectedRole = 'student';
+    let uploadedPhotoData = '';
+    let currentUser = null;
+    let activeGroupKey = 'math_grade';
+    let currentSuggestedPassword = '';
+    let isAuthGateLocked = false;
+
+    const AMMAR_FULL_NAME = 'عمار إسلام سيد';
+
+    const maleFirstNames = new Set([
+      'أحمد', 'محمد', 'محمود', 'مصطفى', 'عمر', 'علي', 'إسلام', 'عمار', 'يوسف', 'إبراهيم',
+      'كريم', 'زياد', 'آدم', 'مروان', 'طارق', 'حسن', 'حسين', 'خالد', 'سيف', 'عادل', 'رامي',
+      'هشام', 'وليد', 'شريف', 'تامر', 'أسامة', 'باسل', 'فارس', 'حمزة', 'أدهم', 'مازن', 'ياسين'
+    ]);
+
+    const femaleFirstNames = new Set([
+      'سحر', 'فايزة', 'فاطمة', 'مريم', 'آية', 'سارة', 'سلمى', 'نور', 'ملك', 'جنى', 'حبيبة',
+      'منة', 'نادية', 'منى', 'هدى', 'هبة', 'إيمان', 'أسماء', 'دينا', 'رنا', 'روان', 'يارا',
+      'ليلى', 'ياسمين', 'جميلة', 'سعاد', 'أميرة', 'مروة', 'عائشة', 'رقية', 'خديجة', 'تقى', 'ندى',
+      'سهى', 'نهى', 'مها', 'علا', 'سمر', 'نرمين', 'شيماء', 'غادة', 'رانيا', 'أمل', 'إيناس'
+    ]);
+
+    function getRegisteredTeacherEmails() {
+      const users = JSON.parse(localStorage.getItem('mgy_server_users') || '[]');
+      const emails = users
+        .filter(u => u.role === 'teacher' && u.email)
+        .map(u => u.email.trim());
+      const currentTeacherEmail = (document.getElementById('teacher-email')?.value || '').trim();
+      if (currentTeacherEmail && !emails.includes(currentTeacherEmail)) {
+        emails.push(currentTeacherEmail);
+      }
+      return emails;
+    }
+
+    function sendEmailToTeachersByPrincipalOrSystem(sourceType = 'system') {
+      const teacherEmails = getRegisteredTeacherEmails();
+      const subjectText = 'معلمين مدرسه مجدي يعقوب نحن نظكركم بي درجات التققيم';
+      const bodyText =
+        'نرحب بكم في الموقع الرسمي لمدرسة مجدي يعقوب\n' +
+        'نحن نذكركم بإدخال درجات التقييم ودرجات الشهر (من 10) للطلاب على الموقع الرسمي لمدرسة دكتور مجدي يعقوب الرسمية للغات.';
+
+      const senderLabel = sourceType === 'principal'
+        ? `المديرة (${currentUser?.fullName || PRINCIPAL_FIRST_NAME})`
+        : 'البرنامج التلقائي للمدرسة';
+
+      const targetsDisplay = teacherEmails.length ? teacherEmails.join('، ') : 'جميع إيميلات المعلمين المسجلين';
+
+      const principalFeedback = document.getElementById('principal-email-feedback');
+      const teacherStatus = document.getElementById('teacher-email-status');
+      const msg = `تم تجهيز وإرسال رسالة التذكير بواسطة (${senderLabel}) إلى: ${targetsDisplay}`;
+
+      if (principalFeedback) principalFeedback.textContent = msg;
+      if (teacherStatus) teacherStatus.textContent = msg;
+
+      const mailtoTarget = teacherEmails.join(',');
+      window.location.href = `mailto:${encodeURIComponent(mailtoTarget)}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
+    }
+
+    function sendTeacherEvaluationReminder() {
+      const emailInput = document.getElementById('teacher-email');
+      const statusEl = document.getElementById('teacher-email-status');
+      const email = (emailInput?.value || '').trim();
+      if (!email) {
+        if (statusEl) statusEl.textContent = 'من فضلك اكتب البريد الإلكتروني للمعلم أولاً.';
+        return;
+      }
+      const subject = encodeURIComponent('معلمين مدرسه مجدي يعقوب نحن نظكركم بي درجات التققيم');
+      const body = encodeURIComponent('نرحب بكم في الموقع الرسمي لمدرسة مجدي يعقوب\nنحن نذكركم بإدخال درجات التقييم ودرجات الشهر (من 10) للطلاب على الموقع.');
+      if (statusEl) statusEl.textContent = `تم تجهيز رسالة التذكير للبريد: ${email}`;
+      window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    }
+
+    function detectGenderFromName(nameText) {
+      const clean = (nameText || '').trim().replace(/\s+/g, ' ');
+      if (!clean) {
+        return { label: 'غير محدد بعد', detail: 'اكتب الاسم الثلاثي لمعرفة ولد أم بنت' };
+      }
+      const firstName = clean.split(' ')[0];
+      if (femaleFirstNames.has(firstName)) {
+        return { label: 'بنت', detail: `الذكاء الاصطناعي حدد "${firstName}" كـ: بنت` };
+      }
+      if (maleFirstNames.has(firstName)) {
+        return { label: 'ولد', detail: `الذكاء الاصطناعي حدد "${firstName}" كـ: ولد` };
+      }
+      if (firstName.endsWith('ة') || firstName.endsWith('اء') || firstName.endsWith('ى')) {
+        return { label: 'بنت (تقدير ذكي)', detail: `الذكاء الاصطناعي يرجّح أن "${firstName}" بنت` };
+      }
+      return { label: 'ولد (تقدير ذكي)', detail: `الذكاء الاصطناعي يرجّح أن "${firstName}" ولد` };
+    }
+
+    function evaluateTripleNameWithAi(nameText) {
+      const clean = (nameText || '').trim().replace(/\s+/g, ' ');
+      if (!clean) {
+        return {
+          isValidTriple: false,
+          isWarning: false,
+          gender: detectGenderFromName(''),
+          message: 'الذكاء الاصطناعي للاسم: اكتب الاسم الثلاثي فقط (3 أسماء) وتأكد أنه ليس اسماً واحداً أو ثنائياً أو رباعياً.'
+        };
+      }
+      const parts = clean.split(' ').filter(Boolean);
+      const gender = detectGenderFromName(clean);
+
+      if (parts.length === 1) {
+        return {
+          isValidTriple: false,
+          isWarning: true,
+          gender,
+          message: `الذكاء الاصطناعي يلاحظ أنك كتبت اسماً واحداً فقط ("${parts[0]}") — لازم تكتب الاسم الثلاثي (3 أسماء).`
+        };
+      }
+      if (parts.length === 2) {
+        return {
+          isValidTriple: false,
+          isWarning: true,
+          gender,
+          message: `الذكاء الاصطناعي يلاحظ أنك كتبت اسماً ثنائياً فقط (اسمان) — لازم تكتب الاسم الثلاثي (3 أسماء).`
+        };
+      }
+      if (parts.length >= 4) {
+        return {
+          isValidTriple: false,
+          isWarning: true,
+          gender,
+          message: `الذكاء الاصطناعي يلاحظ أن الاسم أكثر من ثلاثي (${parts.length} أسماء) — المسموح اسم ثلاثي فقط (3 أسماء).`
+        };
+      }
+
+      return {
+        isValidTriple: true,
+        isWarning: false,
+        gender,
+        message: `الذكاء الاصطناعي يؤكد: اسم ثلاثي صحيح (3 أسماء) والنوع: ${gender.label}.`
+      };
+    }
+
+    function updateGenderAiPreview() {
+      const nameInput = document.getElementById('full-name');
+      const badgeEl = document.getElementById('ai-gender-result');
+      if (!nameInput || !badgeEl) return;
+      const evaluation = evaluateTripleNameWithAi(nameInput.value);
+      badgeEl.textContent = evaluation.message;
+      badgeEl.classList.toggle('ai-warn', evaluation.isWarning);
+    }
+
+    const defaultHonorAvatar = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><rect width='100' height='100' fill='%230f3d68'/><text x='50%' y='55%' font-size='16' text-anchor='middle' fill='%23ffd166'>طابور</text></svg>";
+    const studentAvatar = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><rect width='100' height='100' fill='%230f3d68'/><text x='50%' y='55%' font-size='16' text-anchor='middle' fill='%23ffffff'>تلميذ</text></svg>";
+    const teacherAvatar = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><rect width='100' height='100' fill='%23164e82'/><text x='50%' y='55%' font-size='16' text-anchor='middle' fill='%23ffd166'>معلم</text></svg>";
+    const managerAvatar = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><rect width='100' height='100' fill='%23092744'/><text x='50%' y='55%' font-size='16' text-anchor='middle' fill='%23ffd166'>المدير/ة</text></svg>";
+
+    const mildBadWords = ['كلب', 'حيوان', 'غبي', 'تافه', 'حمار', 'عبيط', 'متخلف', 'زبالة'];
+    const severeBadWords = ['يا وحش', 'حقير', 'سافل', 'واطي', 'قذر', 'لعنة'];
+
+    const gradeConfig = {
+      'المرحلة الابتدائية': [
+        { label: 'أولى ابتدائي', prefix: '1', gradeNum: 1 },
+        { label: 'تانية ابتدائي', prefix: '2', gradeNum: 2 },
+        { label: 'تالتة ابتدائي', prefix: '3', gradeNum: 3 },
+        { label: 'رابعة ابتدائي', prefix: '4', gradeNum: 4 },
+        { label: 'خامسة ابتدائي', prefix: '5', gradeNum: 5 },
+        { label: 'سادسة ابتدائي', prefix: '6', gradeNum: 6 }
+      ],
+      'KG': [
+        { label: 'KG 1', value: 'KG 1', gradeNum: 0 },
+        { label: 'KG 2', value: 'KG 2', gradeNum: 0 }
+      ],
+      'المرحلة الإعدادية': [
+        { label: 'أولى إعدادي', prefix: '1', gradeNum: 1 },
+        { label: 'تانية إعدادي', prefix: '2', gradeNum: 2 },
+        { label: 'تالتة إعدادي', prefix: '3', gradeNum: 3 }
+      ],
+      'المرحلة الثانوية': [
+        { label: 'أولى ثانوي', prefix: '1', gradeNum: 1 },
+        { label: 'تانية ثانوي', prefix: '2', gradeNum: 2 },
+        { label: 'تالتة ثانوي', prefix: '3', gradeNum: 3 }
+      ]
+    };
+
+    const defaultEvaluationsByGrade = {
+      'سادسة ابتدائي': [
+        { studentName: 'تلميذ الصف السادس', subject: 'درجات الشهر - ماث (Math)', score: '9 من 10', note: 'تقييم الصف السادس الابتدائي في مادة الماث من 10.' },
+        { studentName: 'تلميذ الصف السادس', subject: 'درجات الشهر - عربي', score: '8 من 10', note: 'تقييم الصف السادس الابتدائي في اللغة العربية من 10.' },
+        { studentName: 'تلميذ الصف السادس', subject: 'تقييم أسبوعي - إنجليزي', score: '9 من 10', note: 'تقييم الصف السادس الابتدائي في اللغة الإنجليزية من 10.' },
+        { studentName: 'تلميذ الصف السادس', subject: 'درجات الشهر - ساينس (Science)', score: '10 من 10', note: 'تقييم الصف السادس الابتدائي في مادة الساينس من 10.' },
+        { studentName: 'تلميذ الصف السادس', subject: 'تقييم أسبوعي - دراسات اجتماعية', score: '8 من 10', note: 'تقييم الصف السادس الابتدائي في الدراسات الاجتماعية من 10.' }
+      ],
+      'رابعة ابتدائي': [
+        { studentName: 'تلميذ الصف الرابع', subject: 'درجات الشهر - ماث وساينس', score: '8 من 10', note: 'تقييم الصف الرابع الابتدائي في الماث والساينس من 10.' },
+        { studentName: 'تلميذ الصف الرابع', subject: 'تقييم أسبوعي - عربي وإنجليزي ودراسات', score: '9 من 10', note: 'تقييم الصف الرابع الابتدائي في المواد الأساسية والدراسات من 10.' }
+      ],
+      'خامسة ابتدائي': [
+        { studentName: 'تلميذ الصف الخامس', subject: 'درجات الشهر والتقييم الأسبوعي', score: '9 من 10', note: 'تقييم الصف الخامس الابتدائي من 10.' }
+      ],
+      'عام': [
+        { studentName: 'عام المدرسة', subject: 'الانضباط والمواظبة', score: '10 من 10', note: 'تقييم الحضور والالتزام بمواعيد مدرسة دكتور مجدي يعقوب الرسمية للغات من 10.' }
+      ]
+    };
+
+    function getAllEvaluationsByGrade() {
+      const saved = JSON.parse(localStorage.getItem('mgy_custom_evaluations') || '{}');
+      const merged = {};
+      Object.keys(defaultEvaluationsByGrade).forEach(gradeKey => {
+        merged[gradeKey] = [
+          ...(saved[gradeKey] || []),
+          ...defaultEvaluationsByGrade[gradeKey]
+        ];
+      });
+      return merged;
+    }
+
+    function addStudentGradeOutOfTen() {
+      const selectEl = document.getElementById('evaluations-grade-select');
+      const studentInput = document.getElementById('eval-student-name');
+      const subjectInput = document.getElementById('eval-subject-input');
+      const scoreInput = document.getElementById('eval-score-input');
+
+      const gradeKey = selectEl.value;
+      const studentName = (studentInput.value || '').trim() || (currentUser ? currentUser.fullName : 'تلميذ');
+      const subjectName = (subjectInput.value || '').trim() || 'درجات الشهر والتقييم الأسبوعي';
+      const rawScore = Number(scoreInput.value);
+
+      if (Number.isNaN(rawScore) || rawScore < 0 || rawScore > 10) {
+        alert('من فضلك أدخل درجة صحيحة من 0 إلى 10 (مثال: 0 أو 1 أو 10).');
+        return;
+      }
+
+      const formattedScore = `${rawScore} من 10`;
+      const saved = JSON.parse(localStorage.getItem('mgy_custom_evaluations') || '{}');
+      if (!saved[gradeKey]) saved[gradeKey] = [];
+      saved[gradeKey].unshift({
+        studentName: studentName,
+        subject: subjectName,
+        score: formattedScore,
+        note: `تم تسجيل الدرجة (${formattedScore}) بواسطة ${currentUser ? currentUser.fullName : 'المعلم/الإدارة'}.`
+      });
+      localStorage.setItem('mgy_custom_evaluations', JSON.stringify(saved));
+
+      studentInput.value = '';
+      subjectInput.value = '';
+      scoreInput.value = '';
+      renderEvaluationsList();
+    }
+
+    function openEvaluationsPanel(event) {
+      if (event) event.preventDefault();
+      const sec = document.getElementById('evaluations-section');
+      sec.classList.remove('hidden');
+      sec.style.display = 'block';
+
+      const selectEl = document.getElementById('evaluations-grade-select');
+      const contextEl = document.getElementById('evaluations-account-context');
+
+      if (currentUser && currentUser.role === 'student') {
+        contextEl.textContent = `الحساب المسجل: ${currentUser.fullName} (${currentUser.gradeLabel || 'تلميذ'})`;
+        if (currentUser.gradeLabel && defaultEvaluationsByGrade[currentUser.gradeLabel]) {
+          selectEl.value = currentUser.gradeLabel;
+        }
+      } else if (currentUser) {
+        contextEl.textContent = `الحساب المسجل: ${currentUser.fullName} (${currentUser.role === 'manager' ? 'المدير/ة' : 'معلم'})`;
+      } else {
+        contextEl.textContent = 'أنت غير مسجل دخول حالياً — يمكنك اختيار الصف لعرض التقييمات أو تسجيل الدخول لحسابك.';
+      }
+
+      renderEvaluationsList();
+      setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+    }
+
+    function renderEvaluationsList() {
+      const selectEl = document.getElementById('evaluations-grade-select');
+      const listEl = document.getElementById('evaluations-list');
+      if (!selectEl || !listEl) return;
+
+      const allEvals = getAllEvaluationsByGrade();
+      const selectedGrade = selectEl.value;
+      const items = allEvals[selectedGrade] || allEvals['سادسة ابتدائي'];
+
+      listEl.innerHTML = items.map(item => `
+        <div class="eval-item">
+          <strong>${item.studentName ? `${item.studentName} — ` : ''}${item.subject} — ${selectedGrade}:</strong> <span class="badge">${item.score}</span>
+          <div style="margin-top: 6px; font-size: 14px; color: #334155;">${item.note}</div>
+        </div>
+      `).join('');
+    }
+
+    function getGroupsForUser(user) {
+      const isStudent = Boolean(user && user.role === 'student');
+      const isTeacher = Boolean(user && user.role === 'teacher');
+      const isManager = Boolean(user && user.role === 'manager');
+      const stage = isStudent ? (user.stage || 'المرحلة الابتدائية') : 'المرحلة الابتدائية';
+      const gradeLabel = isStudent ? (user.gradeLabel || 'رابعة ابتدائي') : 'الصف العام';
+      const gradeNum = isStudent ? Number(user.gradeNum || 0) : 4;
+      const classCode = isStudent ? (user.className || '4A') : 'عام';
+
+      const groups = {};
+
+      if (isTeacher || isManager) {
+        groups.teachers_principal_admin_group = {
+          storageKey: 'teachers_principal_admin_group',
+          title: 'جروب المدرسين والمديرة (الأدمن)',
+          desc: 'جروب خاص بالمدرسين والمديرة (الأدمن) فقط — بدون طلاب.',
+          teachersOnly: true
+        };
+      }
+
+      groups.math_grade = {
+        storageKey: `math_${stage}_${gradeLabel}`,
+        title: `جروب ماث (${gradeLabel})`,
+        desc: `جروب مادة الماث للصف كله (${gradeLabel}).`
+      };
+
+      groups.arabic_grade = {
+        storageKey: `arabic_${stage}_${gradeLabel}`,
+        title: `جروب عربي (${gradeLabel})`,
+        desc: `جروب مادة العربي للصف كله (${gradeLabel}).`
+      };
+
+      groups.english_grade = {
+        storageKey: `english_${stage}_${gradeLabel}`,
+        title: `جروب إنجليزي (${gradeLabel})`,
+        desc: `جروب مادة الإنجليزي للصف كله (${gradeLabel}).`
+      };
+
+      const isGrades456Primary =
+        stage === 'المرحلة الابتدائية' && gradeNum >= 4 && gradeNum <= 6;
+
+      if (!isStudent || isGrades456Primary) {
+        groups.science_456_grade = {
+          storageKey: `science_456_${gradeLabel}`,
+          title: `جروب ساينس (رابعة وخامسة وسادسة - ${gradeLabel})`,
+          desc: `جروب مادة Science للصف كله (${gradeLabel}) لرابعة وخامسة وسادسة ابتدائي.`
+        };
+
+        groups.science_4_grade = {
+          storageKey: `science_4_${gradeLabel}`,
+          title: `جروب ساينس رابعة (${gradeLabel})`,
+          desc: `جروب مادة Science مخصص للصف الرابع (${gradeLabel}).`
+        };
+
+        groups.social_456_class = {
+          storageKey: `social_456_${gradeLabel}_class_${classCode}`,
+          title: `جروب دراسات (رابعة وخامسة وسادسة - فصل ${classCode})`,
+          desc: `جروب مادة الدراسات الاجتماعية مخصص لفصل (${classCode}) فقط وليس لكل الفصول.`
+        };
+      }
+
+      if (stage === 'المرحلة الثانوية') {
+        groups.sec_math = {
+          storageKey: `sec_math_${gradeLabel}`,
+          title: `جروب ماث ثانوي (${gradeLabel})`,
+          desc: `جروب مادة الماث للمرحلة الثانوية (${gradeLabel}) للصف كله.`
+        };
+
+        groups.sec_arabic = {
+          storageKey: `sec_arabic_${gradeLabel}`,
+          title: `جروب عربي ثانوي (${gradeLabel})`,
+          desc: `جروب مادة العربي للمرحلة الثانوية (${gradeLabel}) للصف كله.`
+        };
+
+        groups.sec_english = {
+          storageKey: `sec_english_${gradeLabel}`,
+          title: `جروب إنجليزي ثانوي (${gradeLabel})`,
+          desc: `جروب مادة الإنجليزي للمرحلة الثانوية (${gradeLabel}) للصف كله.`
+        };
+
+        groups.sec_science_track = {
+          storageKey: `sec_science_${gradeLabel}`,
+          title: `جروب علوم / فيزياء وكيمياء وأحياء ثانوي (${gradeLabel})`,
+          desc: `جروب المواد العلمية لطلاب المرحلة الثانوية (${gradeLabel}) للصف كله.`
+        };
+
+        groups.sec_social_track = {
+          storageKey: `sec_social_${gradeLabel}`,
+          title: `جروب دراسات / تاريخ وجغرافيا ثانوي (${gradeLabel})`,
+          desc: `جروب المواد الأدبية والدراسات للمرحلة الثانوية (${gradeLabel}) للصف كله.`
+        };
+      }
+
+      groups.class_general = {
+        storageKey: `general_class_${classCode}`,
+        title: `الجروب العام — فصل ${classCode}`,
+        desc: `الجروب العام مخصص لفصل (${classCode}) فقط وليس لباقي الفصول.`
+      };
+
+      return groups;
+    }
+
+    function updateGroupScopeSummary() {
+      const summaryEl = document.getElementById('group-scope-summary');
+      if (!summaryEl) return;
+
+      if (!currentUser) {
+        summaryEl.textContent = 'تنويه: جروبات المواد مخصصة للصف كله، وجروب الدراسات لرابعة وخامسة وسادسة مخصص لكل فصل لوحده، والجروب العام مخصص للفصل فقط.';
+        return;
+      }
+
+      if (currentUser.role === 'student') {
+        const classInfo = currentUser.stage === 'KG' ? currentUser.gradeLabel : `فصل ${currentUser.className}`;
+        summaryEl.textContent = `أنت مسجل كـ (${currentUser.gradeLabel} — ${classInfo}): جروبات المواد تظهر لصفك بالكامل، وجروب الدراسات والجروب العام مخصصان لفصلك (${classInfo}).`;
+      } else if (currentUser.role === 'manager') {
+        summaryEl.textContent = 'أنت مسجل كـ (المدير/ة — الأدمن): لديك جروب خاص بالمدرسين والمديرة فقط (بدون طلاب) وأنت الأدمن عليه، ويمكنك إرسال إيميلات للمدرسين.';
+      } else {
+        summaryEl.textContent = 'أنت مسجل بصفة (معلم): يمكنك الدخول على (جروب المدرسين والمديرة - الأدمن) مع المدرسين والمديرة فقط بدون طلاب.';
+      }
+    }
+
+    function renderGroupTabs() {
+      updateGroupScopeSummary();
+      const tabsContainer = document.getElementById('group-tabs-container');
+      const groups = getGroupsForUser(currentUser);
+      const keys = Object.keys(groups);
+      if (!groups[activeGroupKey]) {
+        activeGroupKey = keys[0];
+      }
+
+      tabsContainer.innerHTML = keys.map(key => `
+        <button type="button" id="tab-${key}" class="group-tab-btn ${key === activeGroupKey ? 'active' : ''}" onclick="switchActiveGroup('${key}')">
+          ${groups[key].title}
+        </button>
+      `).join('');
+    }
+
+    function syncPrincipalControls() {
+      const btn = document.getElementById('principal-send-teachers-btn');
+      if (!btn) return;
+      const isManager = Boolean(currentUser && currentUser.role === 'manager');
+      btn.classList.toggle('hidden', !isManager);
+      btn.style.display = isManager ? 'inline-block' : 'none';
+    }
+
+    function syncTeachersGroupAdminBar() {
+      const adminBar = document.getElementById('group-admin-bar');
+      if (!adminBar) return;
+      const isAdminInTeachersGroup = Boolean(
+        currentUser &&
+        currentUser.role === 'manager' &&
+        activeGroupKey === 'teachers_principal_admin_group'
+      );
+      adminBar.classList.toggle('hidden', !isAdminInTeachersGroup);
+      adminBar.style.display = isAdminInTeachersGroup ? 'flex' : 'none';
+    }
+
+    function clearTeachersPrincipalGroupMessages() {
+      if (!currentUser || currentUser.role !== 'manager') return;
+      const allChats = JSON.parse(localStorage.getItem('mgy_chats') || '{}');
+      allChats['teachers_principal_admin_group'] = [
+        { sender: 'المديرة (الأدمن)', text: 'تم تنظيف رسائل جروب المدرسين والمديرة بواسطة الأدمن.' }
+      ];
+      localStorage.setItem('mgy_chats', JSON.stringify(allChats));
+      loadGroupMessages('teachers_principal_admin_group');
+    }
+
+    function deleteGroupMessageByAdmin(idx) {
+      if (!currentUser || currentUser.role !== 'manager') return;
+      const groups = getGroupsForUser(currentUser);
+      const meta = groups[activeGroupKey];
+      const bucketKey = meta?.storageKey || activeGroupKey;
+      const allChats = JSON.parse(localStorage.getItem('mgy_chats') || '{}');
+      if (!Array.isArray(allChats[bucketKey])) return;
+      allChats[bucketKey].splice(idx, 1);
+      localStorage.setItem('mgy_chats', JSON.stringify(allChats));
+      loadGroupMessages(activeGroupKey);
+    }
+
+    function hasExistingManager() {
+      const users = JSON.parse(localStorage.getItem('mgy_server_users') || '[]');
+      return users.some(u => u.role === 'manager');
+    }
+
+    function syncManagerRoleAvailability() {
+      const mgrBtn = document.getElementById('btn-manager');
+      if (!mgrBtn) return;
+      if (hasExistingManager()) {
+        mgrBtn.disabled = true;
+        if (selectedRole === 'manager') {
+          selectRole('student');
+        }
+      } else {
+        mgrBtn.disabled = false;
+      }
+    }
+
+    function syncManagerNameToFullName(val) {
+      const fullNameInput = document.getElementById('full-name');
+      if (!fullNameInput) return;
+      fullNameInput.value = val;
+      handleNameFieldInput(fullNameInput, 'reg-name-msg');
+      updateGenderAiPreview();
+    }
+
+    function syncHonorControls() {
+      const controls = document.getElementById('manager-honor-controls');
+      if (!controls) return;
+      const isManager = Boolean(currentUser && currentUser.role === 'manager');
+      controls.classList.toggle('hidden', !isManager);
+      controls.style.display = isManager ? 'block' : 'none';
+    }
+
+    function showNameWarning(msgEl, text) {
+      if (!msgEl) return;
+      msgEl.textContent = text;
+      msgEl.classList.remove('hidden');
+      msgEl.style.display = 'block';
+    }
+
+    function clearNameWarning(msgEl) {
+      if (!msgEl) return;
+      msgEl.textContent = '';
+      msgEl.classList.add('hidden');
+      msgEl.style.display = 'none';
+    }
+
+    function handleNameFieldInput(inputEl, msgId) {
+      const msgEl = document.getElementById(msgId);
+      const raw = inputEl.value;
+      const normalized = raw.replace(/\s+/g, ' ').trimStart();
+
+      if (normalized.startsWith(AMMAR_FULL_NAME) && normalized.length > AMMAR_FULL_NAME.length) {
+        inputEl.value = AMMAR_FULL_NAME;
+        showNameWarning(msgEl, 'ما ينفعش تكتب أكثر من كده');
+        return;
+      }
+
+      const words = normalized.trim().split(/\s+/).filter(Boolean);
+      if (words.length > 3 || (words.length === 3 && /\s+$/.test(raw))) {
+        inputEl.value = words.slice(0, 3).join(' ');
+        showNameWarning(msgEl, 'الاسم ثلاثي فقط — لا يمكن كتابة اسم رابع أو أكثر');
+        return;
+      }
+
+      clearNameWarning(msgEl);
+    }
+
+    function toggleAuthGateLock() {
+      isAuthGateLocked = !isAuthGateLocked;
+      const loginBtn = document.getElementById('main-login-btn');
+      const regBtn = document.getElementById('main-register-btn');
+      const lockBtn = document.getElementById('lock-auth-btn');
+      const statusText = document.getElementById('auth-gate-status');
+      const navAuthLink = document.getElementById('nav-auth-link');
+
+      if (isAuthGateLocked) {
+        loginBtn.classList.add('hidden');
+        loginBtn.style.display = 'none';
+        regBtn.classList.add('hidden');
+        regBtn.style.display = 'none';
+        document.getElementById('login-section').classList.add('hidden');
+        document.getElementById('login-section').style.display = 'none';
+        document.getElementById('register-section').classList.add('hidden');
+        document.getElementById('register-section').style.display = 'none';
+        lockBtn.textContent = 'فتح الدخول والخروج';
+        statusText.textContent = 'تم قفل الدخول والخروج حالياً.';
+        if (!currentUser) navAuthLink.textContent = 'الدخول مقفول';
+      } else {
+        loginBtn.classList.remove('hidden');
+        loginBtn.style.display = 'inline-block';
+        regBtn.classList.remove('hidden');
+        regBtn.style.display = 'inline-block';
+        lockBtn.textContent = 'قفل الدخول والخروج';
+        statusText.textContent = 'سجّل حسابك بالاسم الثلاثي وكلمة السر (واحفظها في جوجل عند ظهور نافذة الحفظ)';
+        syncNavAuthLabel();
+      }
+    }
+
+    function syncNavAuthLabel() {
+      const navAuthLink = document.getElementById('nav-auth-link');
+      if (!navAuthLink) return;
+      if (isAuthGateLocked && !currentUser) {
+        navAuthLink.textContent = 'الدخول مقفول';
+        navAuthLink.setAttribute('href', '#account-area');
+        return;
+      }
+      if (currentUser) {
+        navAuthLink.textContent = 'تسجيل الخروج';
+        navAuthLink.setAttribute('href', '#logout');
+      } else {
+        navAuthLink.textContent = 'تسجيل الدخول / تسجيل';
+        navAuthLink.setAttribute('href', '#account-area');
+      }
+    }
+
+    function handleNavAuthClick(event) {
+      if (currentUser) {
+        event.preventDefault();
+        logoutUser();
+      } else if (!isAuthGateLocked) {
+        openLoginForm();
+      }
+    }
+
+    function createDynamicPassword() {
+      const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz';
+      const digits = '0123456789';
+      const symbols = '@#$%&*!?';
+      const all = letters + digits + symbols;
+
+      let pass =
+        letters[Math.floor(Math.random() * letters.length)] +
+        digits[Math.floor(Math.random() * digits.length)] +
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+      for (let i = 0; i < 6; i++) {
+        pass += all[Math.floor(Math.random() * all.length)];
+      }
+      return pass.split('').sort(() => Math.random() - 0.5).join('');
+    }
+
+    function generateNewSuggestedPassword() {
+      currentSuggestedPassword = createDynamicPassword();
+      const textEl = document.getElementById('suggested-password-text');
+      const inputEl = document.getElementById('reg-password');
+      if (textEl) textEl.textContent = currentSuggestedPassword;
+      if (inputEl) inputEl.value = currentSuggestedPassword;
+    }
+
+    function useSuggestedPassword() {
+      const inputEl = document.getElementById('reg-password');
+      if (inputEl && currentSuggestedPassword) inputEl.value = currentSuggestedPassword;
+    }
+
+    function updateStudentGradesAndClasses() {
+      const stage = document.getElementById('student-stage').value;
+      const gradeSelect = document.getElementById('student-grade');
+      const classGroup = document.getElementById('student-class-group');
+      const grades = gradeConfig[stage] || [];
+
+      if (stage === 'KG') {
+        gradeSelect.innerHTML = grades.map(g => `<option value="${g.value}" data-label="${g.label}" data-grade-num="${g.gradeNum}">${g.label}</option>`).join('');
+        classGroup.classList.add('hidden');
+        classGroup.style.display = 'none';
+      } else {
+        gradeSelect.innerHTML = grades.map((g, idx) => `<option value="${idx}" data-prefix="${g.prefix}" data-label="${g.label}" data-grade-num="${g.gradeNum}">${g.label}</option>`).join('');
+        classGroup.classList.remove('hidden');
+        classGroup.style.display = 'block';
+        updateClassOptions();
+      }
+    }
+
+    function updateClassOptions() {
+      const stage = document.getElementById('student-stage').value;
+      if (stage === 'KG') return;
+      const gradeSelect = document.getElementById('student-grade');
+      const selectedOption = gradeSelect.options[gradeSelect.selectedIndex];
+      const classSelect = document.getElementById('student-class');
+      if (!selectedOption) return;
+      const prefix = selectedOption.getAttribute('data-prefix');
+      classSelect.innerHTML = ['A', 'B', 'C'].map(letter => `<option value="${prefix}${letter}">${prefix}${letter}</option>`).join('');
+    }
+
+    function showStage(stageId, btn) {
+      document.querySelectorAll('.stage-content').forEach(item => item.classList.remove('active'));
+      document.querySelectorAll('.stage-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(stageId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function openLoginForm() {
+      if (isAuthGateLocked) return;
+      document.getElementById('register-section').classList.add('hidden');
+      document.getElementById('register-section').style.display = 'none';
+      const loginSec = document.getElementById('login-section');
+      loginSec.classList.remove('hidden');
+      loginSec.style.display = 'block';
+      document.getElementById('login-feedback').innerHTML = '';
+      setTimeout(() => loginSec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+    }
+
+    function openRegisterForm() {
+      if (isAuthGateLocked) return;
+      document.getElementById('login-section').classList.add('hidden');
+      document.getElementById('login-section').style.display = 'none';
+      const regSection = document.getElementById('register-section');
+      regSection.classList.remove('hidden');
+      regSection.style.display = 'block';
+      syncManagerRoleAvailability();
+      updateStudentGradesAndClasses();
+      generateNewSuggestedPassword();
+      updateGenderAiPreview();
+      setTimeout(() => regSection.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+    }
+
+    function selectRole(role) {
+      if (role === 'manager' && hasExistingManager()) return;
+      selectedRole = role;
+      document.getElementById('btn-student').classList.toggle('selected', role === 'student');
+      document.getElementById('btn-teacher').classList.toggle('selected', role === 'teacher');
+      document.getElementById('btn-manager').classList.toggle('selected', role === 'manager');
+
+      const studentFields = document.getElementById('student-fields');
+      const teacherFields = document.getElementById('teacher-fields');
+      const managerFields = document.getElementById('manager-fields');
+
+      studentFields.style.display = role === 'student' ? 'block' : 'none';
+      teacherFields.style.display = role === 'teacher' ? 'block' : 'none';
+      managerFields.style.display = role === 'manager' ? 'block' : 'none';
+
+      if (role === 'manager') {
+        const mgrNameInput = document.getElementById('manager-display-name');
+        const fullNameInput = document.getElementById('full-name');
+        if (mgrNameInput) {
+          if (!mgrNameInput.value.trim()) {
+            mgrNameInput.value = PRINCIPAL_FIRST_NAME;
+          }
+          if (fullNameInput && !fullNameInput.value.trim()) {
+            fullNameInput.value = `${mgrNameInput.value.trim()} `;
+            handleNameFieldInput(fullNameInput, 'reg-name-msg');
+          }
+          updateGenderAiPreview();
+          setTimeout(() => {
+            if (fullNameInput) fullNameInput.focus();
+          }, 30);
+        }
+      }
+
+      if (role === 'student') {
+        updateStudentGradesAndClasses();
+      } else {
+        uploadedPhotoData = '';
+      }
+    }
+
+    function previewPhoto(event) {
+      if (selectedRole !== 'student') return;
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        uploadedPhotoData = e.target.result;
+        document.getElementById('preview-img').src = uploadedPhotoData;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function normalizeFullName(name) {
+      return name.trim().replace(/\s+/g, ' ');
+    }
+
+    function createAccount(event) {
+      event.preventDefault();
+      let fullName = normalizeFullName(document.getElementById('full-name').value);
+      const password = document.getElementById('reg-password').value;
+      const proofCodeInput = (document.getElementById('school-proof-code')?.value || '').trim().toUpperCase();
+      const isSchoolVerified = OFFICIAL_SCHOOL_PROOF_CODES.has(proofCodeInput);
+      const aiCheck = evaluateTripleNameWithAi(fullName);
+
+      if (!aiCheck.isValidTriple) {
+        showNameWarning(document.getElementById('reg-name-msg'), aiCheck.message);
+        updateGenderAiPreview();
+        return;
+      }
+
+      const genderInfo = aiCheck.gender;
+
+      if (selectedRole === 'manager') {
+        const mgrNameVal = normalizeFullName(document.getElementById('manager-display-name').value || PRINCIPAL_FIRST_NAME);
+        if (!fullName) {
+          fullName = mgrNameVal;
+        } else if (!fullName.startsWith(mgrNameVal)) {
+          fullName = normalizeFullName(`${mgrNameVal} ${fullName}`);
+        }
+      }
+
+      if (!fullName || !password) return;
+
+      const users = JSON.parse(localStorage.getItem('mgy_server_users') || '[]');
+      if (users.some(u => u.fullName === fullName)) {
+        alert('هذا الاسم الثلاثي مسجل بالفعل.');
+        return;
+      }
+
+      if (selectedRole === 'manager' && users.some(u => u.role === 'manager')) {
+        alert('المدير/ة مسجل بالفعل.');
+        return;
+      }
+
+      let userObj = {
+        id: Date.now(),
+        role: selectedRole,
+        fullName: fullName,
+        password: password,
+        genderLabel: genderInfo.label,
+        isSchoolVerified: isSchoolVerified,
+        schoolCode: proofCodeInput || UNIFIED_SCHOOL_CODE
+      };
+
+      if (selectedRole === 'student') {
+        const ageNum = Number(document.getElementById('student-age').value.trim());
+        const stage = document.getElementById('student-stage').value;
+        const gradeSelect = document.getElementById('student-grade');
+        const selectedGradeOpt = gradeSelect.options[gradeSelect.selectedIndex];
+        const gradeLabel = selectedGradeOpt?.getAttribute('data-label') || '';
+        const gradeNum = Number(selectedGradeOpt?.getAttribute('data-grade-num') || 0);
+
+        if (!ageNum || ageNum < 6) {
+          alert('من فضلك اكتب السن بحيث يبدأ من 6 سنوات فأكثر.');
+          return;
+        }
+
+        userObj.age = String(ageNum);
+        userObj.stage = stage;
+        userObj.gradeLabel = gradeLabel;
+        userObj.gradeNum = gradeNum;
+        userObj.className = stage === 'KG' ? gradeLabel : document.getElementById('student-class').value;
+        userObj.photo = uploadedPhotoData || studentAvatar;
+      } else if (selectedRole === 'teacher') {
+        userObj.email = (document.getElementById('teacher-email')?.value || '').trim();
+        userObj.subject = document.getElementById('teacher-subject').value.trim() || 'معلم';
+        userObj.details = document.getElementById('teacher-details').value.trim() || `معلم بـ ${SCHOOL_NAME}`;
+        userObj.photo = teacherAvatar;
+      } else {
+        userObj.photo = managerAvatar;
+      }
+
+      users.push(userObj);
+      localStorage.setItem('mgy_server_users', JSON.stringify(users));
+
+      document.getElementById('register-form').reset();
+      document.getElementById('manager-display-name').value = PRINCIPAL_FIRST_NAME;
+      uploadedPhotoData = '';
+      document.getElementById('register-section').classList.add('hidden');
+      document.getElementById('register-section').style.display = 'none';
+
+      openLoginForm();
+      document.getElementById('login-fullname').value = fullName;
+      document.getElementById('login-password').value = password;
+      const proofNote = isSchoolVerified
+        ? `تم التحقق بكود المدرسة الموحّد (${UNIFIED_SCHOOL_CODE}) بنجاح`
+        : `تنبيه: الحساب مسجل بدون كود المدرسة الموحّد (${UNIFIED_SCHOOL_CODE}) (غير مؤكد — خارج دليل المدرسة)`;
+      document.getElementById('login-feedback').innerHTML = `<div class="alert-box alert-ok">تم تسجيل الحساب (${genderInfo.label}) — ${proofNote}! وكلمة السر: <span class="pass-code">${password}</span></div>`;
+    }
+
+    function recoverPasswordByName() {
+      const inputName = normalizeFullName(document.getElementById('login-fullname').value);
+      const feedback = document.getElementById('login-feedback');
+      if (!inputName) {
+        feedback.innerHTML = `<div class="alert-box alert-warn">اكتب الاسم الثلاثي أولاً في خانة الاسم ثم اضغط استرجاع الباسورد.</div>`;
+        return;
+      }
+      const users = JSON.parse(localStorage.getItem('mgy_server_users') || '[]');
+      const found = users.find(u => u.fullName === inputName);
+      if (!found) {
+        feedback.innerHTML = `<div class="alert-box alert-ban">لا يوجد حساب مسجل بهذا الاسم الثلاثي.</div>`;
+        return;
+      }
+      document.getElementById('login-password').value = found.password;
+      feedback.innerHTML = `<div class="alert-box alert-ok">كلمة السر الخاصة بـ <strong>${found.fullName}</strong> هي: <span class="pass-code">${found.password}</span></div>`;
+    }
+
+    function loginUser(event) {
+      event.preventDefault();
+      const fullName = normalizeFullName(document.getElementById('login-fullname').value);
+      const password = document.getElementById('login-password').value;
+
+      const users = JSON.parse(localStorage.getItem('mgy_server_users') || '[]');
+      const found = users.find(u => u.fullName === fullName && u.password === password);
+
+      if (!found) {
+        document.getElementById('login-feedback').innerHTML = `<div class="alert-box alert-ban">بيانات الدخول غير صحيحة!</div>`;
+        return;
+      }
+
+      currentUser = found;
+      syncNavAuthLabel();
+      syncHonorControls();
+      syncPrincipalControls();
+      document.getElementById('login-section').classList.add('hidden');
+      document.getElementById('login-section').style.display = 'none';
+      document.getElementById('login-form').reset();
+      renderProfile(found);
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      syncNavAuthLabel();
+      syncHonorControls();
+      syncPrincipalControls();
+      document.getElementById('active-user-banner').classList.add('hidden');
+      document.getElementById('active-user-banner').style.display = 'none';
+      renderGroupTabs();
+      switchActiveGroup('math_grade');
+      if (!isAuthGateLocked) openLoginForm();
+    }
+
+    function renderProfile(user) {
+      const banner = document.getElementById('active-user-banner');
+      banner.classList.remove('hidden');
+      banner.style.display = 'flex';
+
+      const changePhotoBtn = document.getElementById('change-student-photo-btn');
+      if (user.role === 'student') {
+        document.getElementById('user-avatar').src = user.photo || studentAvatar;
+        changePhotoBtn.classList.remove('hidden');
+        changePhotoBtn.style.display = 'inline-block';
+      } else {
+        document.getElementById('user-avatar').src = user.role === 'manager' ? managerAvatar : teacherAvatar;
+        changePhotoBtn.classList.add('hidden');
+        changePhotoBtn.style.display = 'none';
+      }
+
+      const genderTag = user.genderLabel || detectGenderFromName(user.fullName).label;
+      const proofTag = user.isSchoolVerified
+        ? `<span class="badge">دليل المدرسة مؤكد (${UNIFIED_SCHOOL_CODE})</span>`
+        : '<span class="badge" style="background:#991b1b;">غير مؤكد — خارج دليل المدرسة</span>';
+
+      document.getElementById('display-name').textContent = user.fullName;
+
+      if (user.role === 'student') {
+        const classBadge = user.stage === 'KG' ? '' : `<span class="badge">فصل ${user.className}</span>`;
+        document.getElementById('display-badges').innerHTML = `<span class="badge">تلميذ</span><span class="badge">${genderTag}</span><span class="badge">${user.stage}</span><span class="badge">${user.gradeLabel}</span>${classBadge}${proofTag}`;
+        document.getElementById('display-extra').textContent = `السن: ${user.age} سنة`;
+      } else if (user.role === 'teacher') {
+        const emailBadge = user.email ? `<span class="badge">${user.email}</span>` : '';
+        document.getElementById('display-badges').innerHTML = `<span class="badge">معلم</span><span class="badge">${genderTag}</span><span class="badge">${user.subject}</span>${emailBadge}${proofTag}`;
+        document.getElementById('display-extra').textContent = user.details;
+      } else {
+        document.getElementById('display-badges').innerHTML = `<span class="badge">المدير/ة — الأدمن</span><span class="badge">${genderTag}</span>${proofTag}`;
+        document.getElementById('display-extra').textContent = `الحساب الإداري - ${SCHOOL_NAME} (${SCHOOL_ADDRESS})`;
+      }
+
+      renderGroupTabs();
+      if (user.role === 'manager' || user.role === 'teacher') {
+        switchActiveGroup('teachers_principal_admin_group');
+      } else {
+        switchActiveGroup(activeGroupKey);
+      }
+    }
+
+    function switchActiveGroup(groupKey) {
+      const groups = getGroupsForUser(currentUser);
+      activeGroupKey = groups[groupKey] ? groupKey : Object.keys(groups)[0];
+
+      document.querySelectorAll('.group-tab-btn').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.getElementById(`tab-${activeGroupKey}`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      const meta = groups[activeGroupKey];
+      document.getElementById('group-title').textContent = meta.title;
+      document.getElementById('group-desc').textContent = meta.desc;
+      document.getElementById('group-alert-area').innerHTML = '';
+      syncTeachersGroupAdminBar();
+
+      if (meta.teachersOnly && (!currentUser || (currentUser.role !== 'teacher' && currentUser.role !== 'manager'))) {
+        document.getElementById('chat-input-container').style.display = 'none';
+        document.getElementById('group-alert-area').innerHTML = `<div class="alert-box alert-ban">هذا الجروب مخصص للمدرسين والمديرة (الأدمن) فقط ولا يدخله الطلاب.</div>`;
+        return;
+      }
+
+      const banInfo = checkUserBan();
+      const inputRow = document.getElementById('chat-input-container');
+      if (banInfo.isBanned) {
+        inputRow.style.display = 'none';
+        document.getElementById('group-alert-area').innerHTML = `<div class="alert-box alert-ban">أنت محظور (Ban) لمدة ${banInfo.durationText}.</div>`;
+      } else {
+        inputRow.style.display = 'flex';
+      }
+
+      loadGroupMessages(activeGroupKey);
+    }
+
+    function detectSeverity(text) {
+      const lower = text.toLowerCase();
+      for (const word of severeBadWords) {
+        if (lower.includes(word)) return 'severe';
+      }
+      for (const word of mildBadWords) {
+        if (lower.includes(word)) return 'mild';
+      }
+      return 'clean';
+    }
+
+    function checkUserBan() {
+      if (!currentUser) return { isBanned: false };
+      const bans = JSON.parse(localStorage.getItem('mgy_bans') || '{}');
+      const userBan = bans[currentUser.id];
+      if (!userBan) return { isBanned: false };
+      if (Date.now() < userBan.until) return { isBanned: true, durationText: userBan.label };
+      delete bans[currentUser.id];
+      localStorage.setItem('mgy_bans', JSON.stringify(bans));
+      return { isBanned: false };
+    }
+
+    function handleBadWordViolation(severity) {
+      if (!currentUser) return;
+      const warningsMap = JSON.parse(localStorage.getItem('mgy_warnings') || '{}');
+      const bansMap = JSON.parse(localStorage.getItem('mgy_bans') || '{}');
+      const alertArea = document.getElementById('group-alert-area');
+
+      const newCount = (warningsMap[currentUser.id] || 0) + 1;
+      warningsMap[currentUser.id] = newCount;
+      localStorage.setItem('mgy_warnings', JSON.stringify(warningsMap));
+
+      if (newCount === 1) {
+        alertArea.innerHTML = `<div class="alert-box alert-warn">تحذير أول: برجاء الالتزام بأدب الحديث داخل الجروب.</div>`;
+      } else {
+        const isSevere = severity === 'severe' || newCount >= 3;
+        const label = isSevere ? 'شهر كامل' : 'أسبوع كامل';
+        bansMap[currentUser.id] = {
+          until: Date.now() + (isSevere ? 30 : 7) * 24 * 60 * 60 * 1000,
+          label: label
+        };
+        localStorage.setItem('mgy_bans', JSON.stringify(bansMap));
+        alertArea.innerHTML = `<div class="alert-box alert-ban">تم إخراجك ومنحك بان لمدة ${label}.</div>`;
+        document.getElementById('chat-input-container').style.display = 'none';
+      }
+    }
+
+    function loadGroupMessages(groupKey) {
+      const groups = getGroupsForUser(currentUser);
+      const meta = groups[groupKey] || groups[Object.keys(groups)[0]];
+      const bucketKey = meta.storageKey || groupKey;
+      const allChats = JSON.parse(localStorage.getItem('mgy_chats') || '{}');
+      const messages = allChats[bucketKey] || [{
+        sender: meta.teachersOnly ? 'المديرة (الأدمن)' : 'النظام',
+        text: meta.teachersOnly ? `أهلاً بكم في ${meta.title} — المديرة هي الأدمن والمدرسون هم الأعضاء فقط.` : `أهلاً بكم في ${meta.title}`
+      }];
+      const chatDiv = document.getElementById('group-chat-messages');
+      const canDelete = Boolean(currentUser && currentUser.role === 'manager');
+      chatDiv.innerHTML = messages.map((msg, idx) => `
+        <div class="chat-msg">
+          <div><strong>${msg.sender}:</strong> ${msg.text}</div>
+          ${canDelete ? `<button type="button" class="btn-small logout-btn" onclick="deleteGroupMessageByAdmin(${idx})">حذف</button>` : ''}
+        </div>
+      `).join('');
+      chatDiv.scrollTop = chatDiv.scrollHeight;
+    }
+
+    function sendGroupMessage() {
+      if (checkUserBan().isBanned) return;
+      const groups = getGroupsForUser(currentUser);
+      const meta = groups[activeGroupKey] || groups[Object.keys(groups)[0]];
+
+      if (meta.teachersOnly && (!currentUser || (currentUser.role !== 'teacher' && currentUser.role !== 'manager'))) {
+        return;
+      }
+
+      const input = document.getElementById('group-msg-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const severity = detectSeverity(text);
+      if (severity !== 'clean') {
+        input.value = '';
+        handleBadWordViolation(severity);
+        return;
+      }
+
+      const bucketKey = meta.storageKey || activeGroupKey;
+      const senderLabel = currentUser
+        ? (currentUser.role === 'manager' ? `${currentUser.fullName} (الأدمن)` : `${currentUser.fullName} (معلم)`)
+        : 'زائر';
+
+      const allChats = JSON.parse(localStorage.getItem('mgy_chats') || '{}');
+      if (!allChats[bucketKey]) allChats[bucketKey] = [];
+      allChats[bucketKey].push({ sender: senderLabel, text: text });
+      localStorage.setItem('mgy_chats', JSON.stringify(allChats));
+      input.value = '';
+      loadGroupMessages(activeGroupKey);
+    }
+
+    function changePhotoFromProfile() {
+      if (!currentUser || currentUser.role !== 'student') return;
+      document.getElementById('update-photo-input').click();
+    }
+
+    function updateUserPhoto(event) {
+      const file = event.target.files[0];
+      if (!file || !currentUser || currentUser.role !== 'student') return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        currentUser.photo = e.target.result;
+        document.getElementById('user-avatar').src = currentUser.photo;
+        const users = JSON.parse(localStorage.getItem('mgy_server_users') || '[]');
+        const idx = users.findIndex(u => u.id === currentUser.id);
+        if (idx !== -1) {
+          users[idx].photo = currentUser.photo;
+          localStorage.setItem('mgy_server_users', JSON.stringify(users));
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderHonorCards() {
+      const grid = document.getElementById('honor-cards-grid');
+      const list = JSON.parse(localStorage.getItem('mgy_honor_list') || '[]');
+      if (!list.length) {
+        grid.innerHTML = `<div class="honor-card"><img src="${defaultHonorAvatar}" alt="لوحة الشرف"><div><strong>لوحة الشرف — أحداث الطابور</strong></div><div class="honor-event-note">بانتظار إضافة أحداث الطابور من المدير/ة.</div></div>`;
+        return;
+      }
+      grid.innerHTML = list.map(item => `
+        <div class="honor-card">
+          <img src="${item.photo || defaultHonorAvatar}" alt="${item.name}">
+          <div><strong>${item.name}</strong></div>
+          <div class="honor-event-note">${item.queueEvent || 'مشاركة متميزة في الطابور'}</div>
+        </div>
+      `).join('');
+    }
+
+    function addHonorCard() {
+      if (!currentUser || currentUser.role !== 'manager') return;
+      const nameInput = document.getElementById('honor-person-name');
+      const eventInput = document.getElementById('honor-queue-event');
+      const photoInput = document.getElementById('honor-person-photo');
+      const name = nameInput.value.trim();
+      const queueEvent = eventInput.value.trim();
+      if (!name) return;
+
+      const saveItem = (photoData) => {
+        const list = JSON.parse(localStorage.getItem('mgy_honor_list') || '[]');
+        list.push({
+          name: name,
+          queueEvent: queueEvent || 'حدث مميز في الطابور',
+          photo: photoData || defaultHonorAvatar
+        });
+        localStorage.setItem('mgy_honor_list', JSON.stringify(list));
+        nameInput.value = '';
+        eventInput.value = '';
+        photoInput.value = '';
+        renderHonorCards();
+      };
+
+      const file = photoInput.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (e) => saveItem(e.target.result);
+        reader.readAsDataURL(file);
+      } else {
+        saveItem(defaultHonorAvatar);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      updateStudentGradesAndClasses();
+      syncNavAuthLabel();
+      syncHonorControls();
+      syncPrincipalControls();
+      renderGroupTabs();
+      switchActiveGroup('math_grade');
+      renderHonorCards();
+      updateGenderAiPreview();
+    });
+  </script>
+
+</body>
+</html>
